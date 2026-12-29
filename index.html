@@ -158,7 +158,7 @@ header{padding:8px 12px 4px}header button{width:42px;min-height:42px;padding:0;f
 <h2>役(強い順)</h2><ol id="hr"></ol>
 <h2>テキーラの神様</h2><p>あなたの番になると、手の強さと賭け金を見て助言します。おすすめの行動は黄色のボタンになります。神様に見えるのは、あなたに見えている札だけです。相手の癖は読まないので、最後はあなたが決めてください。</p>
 <h2>脳汁札</h2><p>あと1枚で大きな役になるとき、次の空き枠に来てほしい札が光ります。全員の手札が開いた勝負では、逆転に必要な札が出ます。</p>
-<h2>設定</h2><label><input type="checkbox" id="godon">神様の助言を出す</label><label><input type="checkbox" id="soft">光と揺れを弱める</label><button id="snd" class="br wide">音を試す</button><p id="sndm" aria-live="polite"></p>
+<h2>設定</h2><label><input type="checkbox" id="godon">神様の助言を出す</label><label><input type="checkbox" id="bgmon">BGMを流す</label><label><input type="checkbox" id="soft">光と揺れを弱める</label><button id="snd" class="br wide">音を試す</button><p id="sndm" aria-live="polite"></p>
 <p style="margin-top:14px">20歳以上向けのゲームです。実際のお金は賭けません。お酒は20歳になってから。</p>
 <div class="bt"><button id="reset" class="bf">1軒目からやり直す</button><button id="close">閉じる</button></div></dialog>
 <script>
@@ -276,6 +276,50 @@ let out=null;
 function wake(){try{if(!ac){ac=new(window.AudioContext||webkitAudioContext)();const c=ac.createDynamicsCompressor();out=ac.createGain();out.gain.value=4;out.connect(c).connect(ac.destination)}
  if(ac.state!='running'){ac.resume();const b=ac.createBufferSource();b.buffer=ac.createBuffer(1,1,22050);b.connect(ac.destination);b.start()}}catch(e){}}
 for(const t of['pointerup','touchend','click','keydown'])addEventListener(t,wake,true);
+
+/* ---- BGM: オリジナル曲。16小節を先に録音しておき、2つに分けて流す(伴奏 / 旋律) ---- */
+const BPM=112,E8=30/BPM,LOOP=128*E8;let bgmOn=true,bgm=null,bgmBusy=false;try{bgmOn=localStorage.getItem('tqh-bgm')!='0'}catch(e){}
+const hz=m=>440*2**((m-69)/12);
+async function record(part){const R=22050,N=Math.round(LOOP*R),T=2*R,OC=window.OfflineAudioContext||window.webkitOfflineAudioContext,c=new OC(1,N+T,R),bus=c.createGain();bus.connect(c.destination);
+ const nb=c.createBuffer(1,R,R),nd=nb.getChannelData(0);let q=9;for(let i=0;i<R;i++){q=(q*16807)%2147483647;nd[i]=q/1073741823-1}
+ const env=(g,t,a,v,d)=>{g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+a);g.gain.exponentialRampToValueAtTime(.0001,t+a+d)};
+ const osc=(m,t,d,type,v,a=.004,dest=bus,det=0)=>{const o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.value=hz(m);o.detune.value=det;env(g,t,a,v,d);o.connect(g).connect(dest);o.start(t);o.stop(t+a+d);return o};
+ const hiss=(t,d,v,f,w=1)=>{const b=c.createBufferSource(),g=c.createGain(),l=c.createBiquadFilter();b.buffer=nb;b.loop=true;l.type='bandpass';l.frequency.value=f;l.Q.value=w;env(g,t,.003,v,d);b.connect(l).connect(g).connect(bus);b.start(t,(t*7)%.9);b.stop(t+d+.02)};
+ // 小節ごとの和音 [低音, 和音]
+ const Am=[45,[57,60,64]],E7=[40,[56,59,62]],Dm=[50,[57,62,65]],F=[41,[57,60,65]],bars=[Am,Am,E7,E7,E7,E7,Am,Am,Dm,Dm,Am,Am,F,E7,Am,E7];
+ if(part==0){const gl=c.createBiquadFilter();gl.type='lowpass';gl.frequency.value=2400;gl.connect(bus);
+  bars.forEach(([b,ch],n)=>{const at=i=>(n*8+i)*E8;
+   [[0,b,1.6],[4,b+7,1],[6,b+12>57?b:b+12,.9]].forEach(([i,m,l])=>{osc(m,at(i),l*E8*1.5,'triangle',.3);osc(m,at(i),l*E8,'sine',.16)});
+   [2,6].forEach(i=>ch.forEach((m,k)=>{osc(m,at(i)+k*.012,.17,'sawtooth',.05,.003,gl);osc(m+12,at(i)+k*.012,.1,'triangle',.035,.003,gl)}));
+   [3,7].forEach(i=>ch.forEach((m,k)=>osc(m,at(i)+k*.008,.09,'sawtooth',.024,.003,gl)));
+   // ギロ、低い太鼓、カスタネット
+   [0,4].forEach(i=>{for(let k=0;k<5;k++)hiss(at(i)+k*.026,.022,.075,4200,2)});[2,3,6,7].forEach(i=>hiss(at(i),.035,.08,5200,2));
+   [0,4].forEach(i=>{const o=osc(45,at(i),.16,'sine',.34);o.frequency.exponentialRampToValueAtTime(52,at(i)+.1)});[5,7].forEach(i=>osc(i==7?62:57,at(i),.11,'sine',.1));
+   if(n%4==3)[4,4.5,5,5.5,6,6.5,7].forEach(i=>hiss(at(i),.02,.16,2300,7))})}
+ else{bus.gain.value=1.9;const under=(m,p)=>{const ch=bars[p>>3][1].map(x=>x%12);for(m-=3;!ch.includes(m%12);)m--;return m}; // 下のハモりは和音の音から
+  const tl=c.createBiquadFilter(),tg=c.createGain();tl.type='lowpass';tl.frequency.value=2100;tl.Q.value=.8;tl.connect(tg).connect(bus);
+  const lfo=c.createOscillator(),lg=c.createGain();lfo.frequency.value=5.6;lg.gain.value=11;lfo.connect(lg);lfo.start();lfo.stop(LOOP+2);
+  const horn=(p,l,m)=>[[m,.1],[under(m,p),.07]].forEach(([x,v],k)=>{const t=p*E8,d=l*E8*.92,o=c.createOscillator(),g=c.createGain();o.type='sawtooth';o.frequency.setValueAtTime(hz(x)*.97,t);o.frequency.linearRampToValueAtTime(hz(x),t+.035);if(l>2)lg.connect(o.detune);
+   g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.03);g.gain.linearRampToValueAtTime(v*.72,t+Math.max(.05,d*.6));g.gain.linearRampToValueAtTime(0,t+d);o.connect(g).connect(tl);o.start(t);o.stop(t+d+.02)});
+  // 旋律 [8分音符の位置, 長さ, 音]
+  [[2,1,76],[3,1,81],[4,2,84],[6,1,83],[7,1,81],[8,3,81],[12,3,76],[18,1,76],[19,1,80],[20,2,83],[22,1,81],[23,1,80],[24,5,76],
+   [34,1,86],[35,1,86],[36,2,84],[38,1,83],[39,1,81],[40,3,83],[44,2,80],[46,2,83],[48,6,81],
+   [96,2,81],[98,2,84],[100,2,84],[102,2,81],[104,2,83],[106,2,80],[108,3,83],[112,6,81]].forEach(n=>horn(...n));
+  // マリンバ: 合いの手と、中間の8小節
+  const mar=(p,m,v=.13)=>{osc(m,p*E8,.42,'sine',v,.002);osc(m+24,p*E8,.07,'sine',v*.35,.002)};
+  [[56,81],[57,84],[58,88],[59,84],[60,83],[61,80],[62,76]].forEach(([p,m])=>mar(p,m));
+  [[74,77,81,77,86,81,77,81],[74,77,81,86,84,81,77,74],[76,81,84,81,88,84,81,84],[76,81,84,88,86,84,83,81]].forEach((a,n)=>a.forEach((m,i)=>mar(64+n*8+i,m,i%2?.09:.14)));
+  [[120,76],[121,80],[122,83],[123,80],[124,86],[125,83],[126,80],[127,76]].forEach(([p,m])=>mar(p,m,.11))}
+ const b=await new Promise((ok,ng)=>{c.oncomplete=e=>ok(e.renderedBuffer);const p=c.startRendering();if(p&&p.catch)p.catch(ng)}),src=b.getChannelData(0),o=ac.createBuffer(1,N,R),d=o.getChannelData(0);
+ for(let i=0;i<N;i++)d[i]=src[i]+(i<T?src[N+i]:0);return o} // 余韻を頭に重ねて、つなぎ目を消す
+async function bgmStart(){if(bgm||bgmBusy||!bgmOn||muted||!ac||ac.state!='running')return;bgmBusy=true;try{const bufs=[await record(0),await record(1)],m=ac.createGain();m.gain.value=0;m.connect(ac.destination);const t=ac.currentTime+.05;
+  bgm={m,parts:bufs.map(b=>{const s=ac.createBufferSource(),g=ac.createGain();s.buffer=b;s.loop=true;s.connect(g).connect(m);s.start(t);return{s,g}})}}catch(e){bgmOn=false}bgmBusy=false}
+// 場面に合わせる: 山場は旋律を引く、大勝ちと1杯は音を下げる、酒場が進むほど速く
+function bgmMood(){if(!bgm){bgmStart();return}const t=ac.currentTime,q=s=>!!document.querySelector(s),off=!bgmOn||muted,hot=q('.beat')||G?.slow||(G?.phase!='end'&&G?.phase!='clear'&&G?.p.some(p=>!p.fold&&p.stack<=0)),loud=q('.jack')||q('#fx.on');
+ bgm.m.gain.setTargetAtTime(off?0:loud?BV*.3:BV,t,off||loud?.08:.6);bgm.parts[1].g.gain.setTargetAtTime(hot?0:1,t,hot?.15:.8);
+ for(const p of bgm.parts)p.s.playbackRate.setTargetAtTime(1+.025*Math.min(5,(G?.stage||1)-1),t,.5)}
+const BV=.5;setInterval(bgmMood,250);
+document.addEventListener('visibilitychange',()=>{if(ac)document.hidden?ac.suspend():ac.resume()});
 
 /* ---- 進行 ---- */
 let G,timer,auto=true,seen=0,dealt='',busy=false,ask=null,rz=null,scream=false,shownSay='';
@@ -586,6 +630,7 @@ $('soft').checked=soft;$('soft').onchange=e=>{soft=e.target.checked;put('tqh-sof
 $('godon').checked=godOn;$('godon').onchange=e=>{godOn=e.target.checked;put('tqh-god',godOn?1:0);draw()};
 const sndTest=async()=>{wake();for(let i=0;i<10&&ac?.state!='running';i++)await new Promise(r=>setTimeout(r,50));const ok=ac?.state=='running';if(ok)S.fan();return ok};
 $('mute').onclick=()=>{muted=!muted;put('tqh-mute',muted?1:0);$('mute').textContent=muted?'🔇':'🔊';if(!muted)sndTest()};
+$('bgmon').checked=bgmOn;$('bgmon').onchange=e=>{bgmOn=e.target.checked;put('tqh-bgm',bgmOn?1:0);wake();bgmMood()};
 $('snd').onclick=async()=>{muted=false;put('tqh-mute',0);$('mute').textContent='🔊';const ok=await sndTest();$('sndm').textContent=ok?'鳴らしました。聞こえないときは、消音(マナー)モードを解除して、音量を上げてください。':'この画面では音を出せませんでした。ブラウザで開き直すと鳴ることがあります。'};
 $('help').onclick=()=>{book();$('best').textContent=`最高到達 ${rec.stage}軒目、最高チップ ${fmt(rec.chips)}。この端末のブラウザに保存されます。`;$('dlg').showModal()};$('close').onclick=()=>$('dlg').close();$('reset').onclick=()=>{$('dlg').close();if(!busy)newGame()};
 function load(s){busy=false;$('fx').className='';
