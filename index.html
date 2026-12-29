@@ -45,7 +45,7 @@ header button{background:var(--ink);font-size:13px;padding:4px 11px}
 <div id="app">
 <svg id="bar" viewBox="0 0 900 270" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path style="fill:var(--wall)" d="M0 0H900V270H0z"/><path d="M0 0H900V270H0z" fill="url(#lamp)"/><defs><radialGradient id="lamp" cy=".3"><stop stop-color="#ffe28a" stop-opacity=".6"/><stop offset="1" stop-color="#ffe28a" stop-opacity="0"/></radialGradient></defs><g id="shelf"></g><g id="flags"></g><path d="M0 252Q450 214 900 252V270H0z" fill="#5a2412"/><path d="M0 262Q450 224 900 262V270H0z" style="fill:var(--table)"/></svg>
 <div id="rays"></div>
-<header><div id="goal"><i></i><h1 id="ttl"></h1><span></span></div><button id="mute" aria-label="音の切り替え"></button><button id="help">遊び方</button></header>
+<header><div id="goal"><i></i><h1 id="ttl"></h1><span></span></div><button id="mute" aria-label="音の切り替え"></button><button id="help" aria-label="遊び方">？</button></header>
 <section id="foes" aria-label="対戦相手"></section>
 <style>
 #mid{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:4px 12px 8px;width:min(100%,820px);margin:auto}
@@ -115,6 +115,24 @@ dialog h2{font:400 20px/1.3 var(--pop);margin:18px 0 6px}dialog h2:first-child{m
 .wide{width:100%}dialog .br{min-height:48px}
 dialog label{display:flex;gap:10px;align-items:center;min-height:44px;font-weight:700}dialog input{width:22px;height:22px;accent-color:var(--red)}
 .bt{display:flex;gap:8px;margin-top:14px}.bt button{flex:1;background:var(--ink);color:var(--paper)}.bt .bf{background:#93304f}
+
+/* 整理: 目立たせるのは、人・札・押すボタンだけ */
+#shelf{opacity:.2}#flags{display:none}
+header{padding:8px 12px 4px}header button{width:42px;min-height:42px;padding:0;font-size:17px;background:#2a0a1699}
+#goal{height:42px;background:#2a0a1699;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 12px 4px}#goal i{inset:auto auto 0 0;height:5px;background:var(--sun)}#goal span{white-space:nowrap}
+.foe .f{height:clamp(96px,16vh,150px)}.mini{position:absolute;top:calc(clamp(96px,16vh,150px) - 36px);margin:0;min-height:0}.name{margin-top:12px}
+.foe .stack{font-size:15px}.foe .tag{background:none;color:#fff8e8c0;font-weight:500}.foe .tag.big{background:var(--ink);color:var(--paper);font-weight:900}.foe.on .tag{background:var(--paper);color:var(--ink);font-weight:900}
+.four .name .shots,.five .name .shots{background:none;top:6px}
+#talk{font-size:15px;padding:4px 14px}#talk.tech{background:var(--ink);color:var(--sun)}
+.slot{background:#0002;border:2px solid #fff8e81f}.slot.want{background:var(--ink);border:3px dashed var(--sun)}
+#pot small{opacity:.75}
+#ms b{font-size:24px;display:flex;align-items:center;gap:6px}#ms b .d{font-family:"Zen Kaku Gothic New",sans-serif}#ms{gap:3px}#dz .dl:not(:empty){margin-left:6px}#dz .dl{text-decoration:none;color:var(--sun)}
+.bu{background:none;padding:0;gap:4px;min-height:26px;color:#fff8e8c0}#bufs{gap:14px}.bu i{background:#7a2b4c;color:var(--paper);opacity:1;border-radius:50%;width:19px;height:19px;line-height:19px;text-align:center;font-size:13px}.bu.lit{background:none;color:var(--sun);animation:none}
+#god{background:none;color:var(--paper);padding:0;font-weight:500;gap:10px}#god b{color:var(--paper)}#god small{opacity:.75}#god.hot{background:#fff3b0;color:var(--ink);padding:2px 8px 2px 4px;font-weight:700}#god.hot b{color:var(--ink)}
+#rack button{background:#6d1f3b;width:36px;padding:0}
+.shop{display:grid;gap:5px}.shop button{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:10px;align-items:center;text-align:left;background:#6d1f3b;min-height:46px;padding:3px 12px}.shop svg{width:22px;height:32px}.shop small{display:block;font-size:13px;font-weight:500;opacity:.85}.shop b{font:400 16px/1 var(--pop)}
+@media(max-height:720px){.foe .f{height:92px}.mini{top:58px}#ms b{font-size:22px}.shop button{min-height:42px}}
+@media(max-height:610px){header{padding-top:5px}#goal{height:36px}header button{min-height:36px;width:38px}#bar{height:190px}.foe .f{height:74px}.mini{top:44px}.mini .c,.five .mini .c{width:28px}.name{margin-top:7px}.foe .stack{font-size:14px;line-height:1.1}#talk{font-size:14px;min-height:28px;padding:3px 12px;line-height:1.3}#mid{gap:3px;padding-block:0 9px}#pot{font-size:19px}#board{grid-template-columns:repeat(5,44px)}#mc .c{width:48px}#ms{gap:1px}#ms b{font-size:19px}#dz{min-height:24px}#ms .shots svg{width:14px;height:18px}#me{padding:6px 12px 8px}#in{row-gap:5px}.acts button{min-height:50px;font-size:16px}#rack button{min-height:48px}#rack svg{height:36px}#god{min-height:38px}#god svg{width:36px;height:36px}#god{grid-template-columns:36px minmax(0,1fr) auto;font-size:13px}.amts button{min-height:44px}#amt{height:30px}.shop{gap:4px}.shop button{min-height:38px;padding-block:1px}.shop small{line-height:1.15}.shop svg{height:28px}.r>button{min-height:42px}.want span{font-size:18px}}
 </style>
 <main id="mid"><div id="talk" aria-live="polite"></div><div id="pot"></div><div id="board"></div><div id="hit" aria-live="assertive"></div></main>
 <section id="me" aria-label="あなたの手元"><div id="in"><div id="mc"></div><div id="ms"></div><div id="rack"></div><div id="bufs" class="off" aria-label="効いているカクテル"></div><div id="god" aria-live="polite"></div><div id="ctl"></div></div></section>
@@ -134,7 +152,7 @@ dialog label{display:flex;gap:10px;align-items:center;min-height:44px;font-weigh
 <h2>遊び方</h2><p>手札2枚と場の5枚から、いちばん強い5枚を作るテキサスホールデムです。チップが目標を超えたら次の酒場へ。大きく超えたら、酒場を飛び級します。空になったら1軒目からやり直しですが、自己ベストは残ります。空になったおっちゃんは、ツケで戻ってきます。</p>
 <h2>自己ベスト</h2><p id="best"></p><button id="cp2" class="br wide">記録をコピー</button>
 <h2>負けたらショット</h2><p>最後まで勝負して負けると1杯飲みます。1杯でカクテルが強くなり、2杯で効果が4勝負に延び、3杯で覚醒。次の勝ちが2倍になって、酔いがさめます。降りたときは飲めません。</p>
-<h2 id="hn">カクテル</h2><p>勝負の合間に注文し、手札の右のグラスを押して、好きなときに飲みます。効いている効果は手札の下に札で並び、いまの手で倍率が付くときは黄色く光ります。効果は3勝負続き、倍率はすべて掛け算で重なります。札を呼ぶカクテルは、効くと場の札がピンクに縁取られます。1軒目から始めるたびに、最初の1杯はチュイがおごってくれます。</p><ul id="hc"></ul>
+<h2 id="hn">カクテル</h2><p>勝負の合間に注文し、手札の右のグラスを押して、好きなときに飲みます。効いている効果は手札の下に並び(丸の数字は残りの勝負数)、いまの手で倍率が付くときは黄色くなります。効果は3勝負続き、倍率はすべて掛け算で重なります。札を呼ぶカクテルは、効くと場の札がピンクに縁取られます。1軒目から始めるたびに、最初の1杯はチュイがおごってくれます。</p><ul id="hc"></ul>
 <h2>相手の癖</h2><p>癖はだいたい当たります。酔った相手なら、ほぼ確実です。</p><div id="hw"></div>
 <h2>はじめての人へ</h2><p>チュイが1勝負だけ、手取り足取り教えます。いまの勝負は残ります。</p><button id="lesson" class="br wide">30秒の練習をする</button>
 <h2>役(強い順)</h2><ol id="hr"></ol>
@@ -211,7 +229,7 @@ function face(id,mo,dk){const sc=mo=='scream',cl=mo=='fold'||mo=='win';
  ()=>`<circle cx="60" cy="16" r="15" fill="#3a1c14" ${K}/><path d="M10 150Q12 114 60 112T110 150Z" fill="#fff8e8" ${K}/><path d="M36 114Q60 136 84 114L90 150H30Z" fill="#ff4f86" ${K}/><path d="M40 134h40M38 143h44" stroke="#ffd02e" stroke-width="3"/><path d="M24 64Q20 26 60 26T96 64Q98 92 86 98H34Q22 92 24 64Z" fill="#3a1c14" ${K}/><path d="M29 64Q27 116 60 118T91 64Q88 42 60 42T29 64Z" fill="#c98250" ${K}/><path d="M29 62Q34 40 60 40T91 62Q74 56 60 44Q46 56 29 62Z" fill="#3a1c14"/>${ch(39,81,86)}${eye(46,70)}${eye(74,70)}${brow(46,74,57,6,'#3a1c14')}<path d="M56 80q4 6 8 0" fill="none" ${K}/>${mouth(60,96)}<circle cx="71" cy="90" r="1.8" fill="#2a0a16"/><g fill="none" stroke="#ffd02e" stroke-width="4"><circle cx="25" cy="92" r="7"/><circle cx="95" cy="92" r="7"/></g>${[[36,30,'#ffd02e'],[50,22,'#ff4f86'],[68,22,'#ff7d3b'],[83,30,'#ffd02e']].map(([x,y,c])=>`<circle cx="${x}" cy="${y}" r="8" fill="${c}" ${K} stroke-width="2"/><circle cx="${x}" cy="${y}" r="2.6" fill="#fff8e8"/>`).join('')}<g transform="rotate(12 104 110)"><path d="M104 74V150" stroke="#2a0a16" stroke-width="8"/><path d="M104 74V150" stroke="#c9d6d8" stroke-width="4"/><path d="M92 58H116Q116 78 104 78T92 58Z" fill="#c9d6d8" ${K}/></g>`];
  return `<svg class="f" viewBox="0 0 120 150" aria-hidden="true">${A[id]()}</svg>`}
 const shot=(on)=>`<svg viewBox="0 0 24 30" aria-hidden="true"><path d="M3 2H21L18 28H6Z" fill="${on?'#ffd02e':'#ffffff22'}" stroke="${on?'#fff8e8':'#fff8e888'}" stroke-width="2"/></svg>`;
-const shots=n=>`<span class="shots" role="img" aria-label="${n}杯">${[1,2,3].map(i=>shot(i<=n)).join('')}</span>`;
+const shots=(n,all)=>!n&&!all?'':`<span class="shots" role="img" aria-label="${n}杯">${[1,2,3].filter(i=>all||i<=n).map(i=>shot(i<=n)).join('')}</span>`;
 const GL={hi:'M9 10H31L28 54H12Z',co:'M5 14H35Q34 30 22 32V50H30V54H10V50H18V32Q6 30 5 14Z',ma:'M4 12H36L22 33V50H30V54H10V50H18V33Z',ro:'M6 22H34L31 54H9Z',cl:'M8 16Q3 36 11 54H29Q37 36 32 16Z',tr:'M2 26H13L11 52H4ZM14.5 26H25.5L23.5 52H16.5ZM27 26H38L36 52H29Z'};
 function glass(k){const D=DR[k],i='g'+uid++,salt={margarita:'M4 14H36',batanga:'M8 10H32',frozen:'M4 14H36',cantarito:'M7 16H33',charro:'M8 10H32'}[k];
  return `<svg viewBox="0 0 40 58" aria-hidden="true"><defs><linearGradient id="${i}" x2="${k=='bandera'?1:0}" y2="${k=='bandera'?0:1}"><stop offset="${k=='bandera'?.33:0}" stop-color="${D.c[0]}"/>${k=='bandera'?'<stop offset=".34" stop-color="#fff"/><stop offset=".65" stop-color="#fff"/>':''}<stop offset="${k=='bandera'?.66:1}" stop-color="${D.c[1]}"/></linearGradient></defs><path d="${GL[D.g]}" fill="url(#${i})" stroke="#fff8e8" stroke-width="2.5"/>${salt?`<path d="${salt}" stroke="#fff" stroke-width="5" stroke-dasharray="3 1.5"/>`:''}${D.g=='tr'?'':`<circle cx="31" cy="${D.g=='ro'?20:11}" r="7" fill="${D.o}" stroke="#fff8e8" stroke-width="2"/>`}</svg>`}
@@ -512,19 +530,19 @@ function draw(){uid=0;const me=P(),end=!['bet','street'].includes(G.phase),r=G.r
  st.setProperty('--wall',b[1]);st.setProperty('--table',b[2]);
  document.body.classList.toggle('soft',soft);for(const i of[2,3])document.body.classList.toggle('tipsy'+i,me.drunk==i);
  const hide=busy&&r?r.gain:0,ms=me.stack-hide;
- $('ttl').textContent=`${G.stage}軒目 ${b[0]}`;$('mute').textContent=muted?'音なし':'音あり';
- $('goal').firstChild.style.width=Math.min(100,ms/goal()*100)+'%';$('goal').lastElementChild.textContent=`${fmt(ms)} / 目標 ${fmt(goal())}`;
+ $('ttl').textContent=`${G.stage}軒目 ${b[0]}`;$('mute').textContent=muted?'🔇':'🔊';
+ $('goal').firstChild.style.width=Math.min(100,ms/goal()*100)+'%';$('goal').lastElementChild.textContent=`目標 ${goal()>=1e5?short(goal()):fmt(goal())}`;
  const D=p=>G.dealer==G.p.indexOf(p)?'<span class="d" title="ディーラー">D</span>':'';
  $('foes').className=G.p.length>5?'five':G.p.length>4?'four':'';$('foes').innerHTML=G.p.slice(1).map(p=>{const on=G.turn>0&&G.p[G.turn]==p,mo=scream?'scream':end&&p.won?'win':p.fold?'fold':!p.stack?'scream':on?'think':'';
-  return `<div class="foe ${on?'on':''} ${p.fold&&!scream?'fold':''} ${scream?'scream':''}">${scream?`<div class="yelp">${WHO[p.id].yell}</div>`:''}${face(p.id,mo,p.drunk)}<div class="mini">${p.fold?'':p.cards.map((c,i)=>G.show?card(c,G.hi.includes(c)?'win':''):card(p.see.includes(i)?c:null)).join('')}</div><div class="name">${WHO[p.id].n} ${shots(p.drunk)}${D(p)}</div><div class="stack">${p.stack>=1e6?short(p.stack):fmt(p.stack)}</div><div class="tag">${on?'考え中':G.p.length>4?p.last.replace(/^オールイン .*/,'オールイン').replace('ストレートフラッシュ','ストフラ').replace('ロイヤルフラッシュ','ロイヤル'):p.last}</div></div>`}).join('');
+  return `<div class="foe ${on?'on':''} ${p.fold&&!scream?'fold':''} ${scream?'scream':''}">${scream?`<div class="yelp">${WHO[p.id].yell}</div>`:''}${face(p.id,mo,p.drunk)}<div class="mini">${p.fold?'':p.cards.map((c,i)=>G.show?card(c,G.hi.includes(c)?'win':''):p.see.includes(i)?card(c):'').join('')}</div><div class="name">${WHO[p.id].n} ${shots(p.drunk)}${D(p)}</div><div class="stack">${p.stack>=1e6?short(p.stack):fmt(p.stack)}</div><div class="tag ${/^(レイズ|ベット|オール|\+)/.test(p.last)&&!on?'big':''}">${on?'…':/^[SB]B /.test(p.last)?'':G.p.length>4?p.last.replace(/^オールイン .*/,'オールイン').replace('ストレートフラッシュ','ストフラ').replace('ロイヤルフラッシュ','ロイヤル'):p.last}</div></div>`}).join('');
  const t=G.talk,T=$('talk'),n=G.p.length-1;T.textContent=t?t.t:'';T.className=t?.tech?'tech':'';if(t&&t.id){T.dataset.x=1;T.style.setProperty('--x',(t.id-.5)/n*100+'%')}else delete T.dataset.x;
- const x=pot();$('pot').innerHTML=x?`<small>ポット</small>${fmt(x)}`:`<small>ブラインド</small>${fmt(bb()/2)} / ${fmt(bb())}`;
+ const x=pot();$('pot').style.display=end?'none':'';$('pot').innerHTML=x?`<small>ポット</small>${fmt(x)}`:`<small>ブラインド</small>${fmt(bb()/2)} / ${fmt(bb())}`;
  const w=busy?null:wants();$('board').innerHTML=[0,1,2,3,4].map(i=>i<G.board.length?card(G.board[i],(i>=seen?'new ':'')+(G.hi.includes(G.board[i])||G.hit&&i==G.board.length-1?'win':'')+(G.call?.[G.board[i]]&&!me.fold?' called':'')):i==G.board.length&&w&&w.gs.length?`<div class="slot want" role="img" aria-label="狙い目：${wantText(w)}">${w.gs.slice(0,2).map(g=>`<span class="${g.red?'red':''} ${g.l.length>2?'sm':''}">${g.l.slice(0,4).map(x=>x.replace(/([♠♥♦♣])/,'$1\uFE0E')).join(' ')}${g.l.length>4?'…':''}</span>`).join('')}<small>${w.gs[0].n}${w.gs.length>1?'など':''}</small></div>`:'<div class="slot"></div>').join('');seen=G.board.length;
  const key=G.stage+'-'+G.hand;$('mc').innerHTML=me.cards.map(c=>card(c,(dealt!=key?'new ':'')+(G.hi.includes(c)?'win':''))).join('');dealt=key;$('mc').style.opacity=me.fold?.45:1;
- $('ms').innerHTML=`<div class="name">あなた ${D(me)}${end?` <span class="tag">${me.last}</span>`:''}</div><b>${fmt(ms)}</b><button class="dz ${me.drunk>2?'awake':''}" id="dz" aria-label="酔い${me.drunk}杯。効果を見る">${shots(me.drunk)} <span class="dl">${LV[me.drunk][0]}</span></button>${me.fold?'':`<div id="hint">${G.board.length?handName(score([...me.cards,...G.board])):me.cards[0]>>2==me.cards[1]>>2?'ポケットペア':''}</div>`}`;
+ $('ms').innerHTML=`<b>${fmt(ms)} ${D(me)}</b><button class="dz ${me.drunk>2?'awake':''}" id="dz" aria-label="酔い${me.drunk}杯。効果を見る">${shots(me.drunk,1)}<span class="dl">${me.drunk?LV[me.drunk][0]:''}</span></button>${me.fold?'':`<div id="hint">${G.board.length?handName(score([...me.cards,...G.board])):me.cards[0]>>2==me.cards[1]>>2?'ポケットペア':''}</div>`}`;
  const can=()=>!busy&&!G.tut&&(end&&G.phase=='end'||G.turn==0),open=k=>()=>{if(can()){ask=k;rz=null;draw()}};$('dz').onclick=open('dz');
- const bs=Object.entries(G.buff).map(([k,v])=>[k,Math.min(v.dur||LAST,v.left-(end?1:0))]).filter(([,l])=>l>0),E=$('bufs');E.className=bs.length&&ask==null&&rz==null?'':'off';
- E.innerHTML=bs.map(([k,l])=>`<button class="bu ${lit(k)?'lit':''}" aria-label="${DR[k].n}：${tag(k)}。あと${l}勝負">${glass(k)}<span>${tag(k)}</span><i>あと${l}</i></button>`).join('');E.querySelectorAll('button').forEach(b=>b.onclick=open('on'));
+ const bs=(end?[]:Object.entries(G.buff)).map(([k,v])=>[k,Math.min(v.dur||LAST,v.left-(end?1:0))]).filter(([,l])=>l>0),E=$('bufs');E.className=bs.length&&ask==null&&rz==null?'':'off';
+ E.innerHTML=bs.map(([k,l])=>`<button class="bu ${lit(k)?'lit':''}" aria-label="${DR[k].n}：${tag(k)}。あと${l}勝負">${glass(k)}<span>${tag(k)}</span><i>${l}</i></button>`).join('');E.querySelectorAll('button').forEach(b=>b.onclick=open('on'));
  rack(end);god();ctl(me,end)}
 function rack(end){const ok=!busy&&!G.tut&&(end?G.phase=='end':G.turn==0);$('rack').innerHTML=G.items.map((k,i)=>`<button data-i="${i}" ${ok?'':'disabled'} aria-label="${DR[k].n}を飲む">${glass(k)}</button>`).join('');$('rack').querySelectorAll('button').forEach(b=>b.onclick=()=>{ask=+b.dataset.i;rz=null;draw()})}
 function ctl(m,end){const C=$('ctl');
@@ -539,7 +557,7 @@ function ctl(m,end){const C=$('ctl');
   C.innerHTML=D?`<div class="ak">${glass(G.items[ask])}<p><b>${D.n}</b><br>${D.d}${enh()?`<br><em>酔っているので：${D.e}</em>`:`<br><small>酔って飲むと：${D.e}</small>`}</p></div><div class="r"><button class="bf" id="no">あとで飲む</button><button class="br" id="ye" ${usable(G.items[ask])?'':'disabled'}>${usable(G.items[ask])?`いま飲む(${dur()}勝負)`:'まだ効いている'}</button></div>`
    :`<div class="ls">${Object.entries(G.buff).map(([k,v])=>`<div>${glass(k)}<span><b>${DR[k].n}</b> あと${Math.min(v.dur||LAST,v.left-(end?1:0))}勝負<br>${DR[k].d}${v.lv>1?`(${DR[k].e})`:''}</span></div>`).join('')}</div><button class="bf" id="no">もどる</button>`;
   $('no').onclick=()=>{ask=null;draw()};if(D)$('ye').onclick=()=>drink(ask);return}
- if(end){const B=bb();C.innerHTML=`<p class="q sq">${G.items.length?'もう1杯注文する？':'カクテルを注文する？'} 棚 ${G.items.length}/3</p><div class="r it shop">${G.shop.map((k,i)=>`<button data-k="${k}" ${G.items.length<3&&m.stack>DR[k].p*B+B*2?'':'disabled'}><span>${DR[k].n} ${fmt(DR[k].p*B)}</span><small>${DR[k].d}</small></button>`).join('')}</div><div class="r"><button class="bf" id="re" ${m.stack>B*4?'':'disabled'}>品書きを変える<br>${fmt(B)}</button><button class="br" id="go">次の勝負へ</button></div>`;$('re').onclick=()=>{m.stack-=B;G.shop=menu();S.card();save();draw()};
+ if(end){const B=bb();C.innerHTML=`<p class="q sq">${G.items.length?'もう1杯注文する？':'カクテルを注文する？'} 棚 ${G.items.length}/3</p><div class="shop">${G.shop.map((k,i)=>`<button data-k="${k}" ${G.items.length<3&&m.stack>DR[k].p*B+B*2?'':'disabled'}>${glass(k)}<span>${DR[k].n}<small>${DR[k].d.split('。')[0]}</small></span><b>${short(DR[k].p*B)}</b></button>`).join('')}</div><div class="r"><button class="bf" id="re" ${m.stack>B*4?'':'disabled'}>ほかの酒を見る<br><small>${fmt(B)}</small></button><button class="br" id="go">次の勝負へ</button></div>`;$('re').onclick=()=>{m.stack-=B;G.shop=menu();S.card();save();draw()};
   C.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{const k=b.dataset.k;m.stack-=DR[k].p*B;G.items.push(k);G.shop=G.shop.filter(x=>x!=k);S.chip();save();draw()});$('go').onclick=newHand;return}
  if(G.turn!=0){C.innerHTML='';return}
  const c=Math.min(G.cur-m.bet,m.stack),mx=m.bet+m.stack,mn=Math.min(mx,G.cur+G.min),cr=canRaise(m),T=pot()+c,u=unit(),word=G.cur?'レイズ':'ベット';
@@ -567,8 +585,8 @@ $('hr').innerHTML=HN.map((n,i)=>`<li><b>${n}</b>　${HD[i]}</li>`).reverse().joi
 $('soft').checked=soft;$('soft').onchange=e=>{soft=e.target.checked;put('tqh-soft',soft?1:0);draw()};
 $('godon').checked=godOn;$('godon').onchange=e=>{godOn=e.target.checked;put('tqh-god',godOn?1:0);draw()};
 const sndTest=async()=>{wake();for(let i=0;i<10&&ac?.state!='running';i++)await new Promise(r=>setTimeout(r,50));const ok=ac?.state=='running';if(ok)S.fan();return ok};
-$('mute').onclick=()=>{muted=!muted;put('tqh-mute',muted?1:0);$('mute').textContent=muted?'音なし':'音あり';if(!muted)sndTest()};
-$('snd').onclick=async()=>{muted=false;put('tqh-mute',0);$('mute').textContent='音あり';const ok=await sndTest();$('sndm').textContent=ok?'鳴らしました。聞こえないときは、消音(マナー)モードを解除して、音量を上げてください。':'この画面では音を出せませんでした。ブラウザで開き直すと鳴ることがあります。'};
+$('mute').onclick=()=>{muted=!muted;put('tqh-mute',muted?1:0);$('mute').textContent=muted?'🔇':'🔊';if(!muted)sndTest()};
+$('snd').onclick=async()=>{muted=false;put('tqh-mute',0);$('mute').textContent='🔊';const ok=await sndTest();$('sndm').textContent=ok?'鳴らしました。聞こえないときは、消音(マナー)モードを解除して、音量を上げてください。':'この画面では音を出せませんでした。ブラウザで開き直すと鳴ることがあります。'};
 $('help').onclick=()=>{book();$('best').textContent=`最高到達 ${rec.stage}軒目、最高チップ ${fmt(rec.chips)}。この端末のブラウザに保存されます。`;$('dlg').showModal()};$('close').onclick=()=>$('dlg').close();$('reset').onclick=()=>{$('dlg').close();if(!busy)newGame()};
 function load(s){busy=false;$('fx').className='';
  if(s&&s.p&&s.stage&&s.phase&&!s.tut){G=s;G.buff??={};G.run??={peak:P().stack,old:{...rec}};if(G.res&&!G.res.mults)G.res.seen=true;ask=rz=null;seen=G.board.length;dealt=G.stage+'-'+G.hand;go()}else newGame()}
