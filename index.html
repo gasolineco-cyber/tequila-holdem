@@ -6,7 +6,7 @@
 <meta property="og:type" content="website"><meta property="og:title" content="テキーラ・ホールデム"><meta property="og:description" content="メキシコの酒場で、クセの強いおっちゃんたちとポーカー勝負。負けたらテキーラ、飲むほど強くなる。スマホのブラウザで無料で遊べます。20歳以上向け、実際のお金は賭けません。"><meta property="og:url" content="https://gasolineco-cyber.github.io/tequila-holdem/"><meta property="og:image" content="https://gasolineco-cyber.github.io/tequila-holdem/ogp.png"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap">
-<script>(async()=>{try{const v=(await(await fetch('version.txt?'+Date.now(),{cache:'no-store'})).text()).trim(),q='?v='+encodeURIComponent(v);if(v&&v.length<20&&v!='12/30-1'&&location.search!=q)location.replace(location.pathname+q)}catch(e){}})()</script>
+<script>(async()=>{try{const v=(await(await fetch('version.txt?'+Date.now(),{cache:'no-store'})).text()).trim(),q='?v='+encodeURIComponent(v);if(v&&v.length<20&&v!='12/30-2'&&location.search!=q)location.replace(location.pathname+q)}catch(e){}})()</script>
 <style>
 :root{color-scheme:dark;--wall:#12808a;--table:#8c1836;--deep:#43091d;--ink:#2a0a16;--paper:#fff8e8;--sun:#ffd02e;--red:#d01f3c;--pop:"Dela Gothic One","Zen Kaku Gothic New",sans-serif}
 *{box-sizing:border-box;min-width:0}html,body{height:100%}
@@ -159,7 +159,7 @@ header{padding:8px 12px 4px}header button{width:42px;min-height:42px;padding:0;f
 <h2>役(強い順)</h2><ol id="hr"></ol>
 <h2>テキーラの神様</h2><p>あなたの番になると、手の強さと賭け金を見て助言します。おすすめの行動は黄色のボタンになります。神様に見えるのは、あなたに見えている札だけです。相手の癖は読まないので、最後はあなたが決めてください。</p>
 <h2>脳汁札</h2><p>あと1枚で大きな役になるとき、次の空き枠に来てほしい札が光ります。全員の手札が開いた勝負では、逆転に必要な札が出ます。</p>
-<h2>設定</h2><label><input type="checkbox" id="godon">神様の助言を出す</label><label><input type="checkbox" id="bgmon">BGMを流す</label><label><input type="checkbox" id="soft">光と揺れを弱める</label><button id="snd" class="br wide">音を試す</button><p id="sndm" aria-live="polite"></p><p id="ver">版：12/30-1</p>
+<h2>設定</h2><label><input type="checkbox" id="godon">神様の助言を出す</label><label><input type="checkbox" id="bgmon">BGMを流す</label><label><input type="checkbox" id="soft">光と揺れを弱める</label><button id="snd" class="br wide">音を試す</button><p id="sndm" aria-live="polite"></p><p id="ver">版：12/30-2</p>
 <p style="margin-top:14px">20歳以上向けのゲームです。実際のお金は賭けません。お酒は20歳になってから。</p>
 <div class="bt"><button id="reset" class="bf">1軒目からやり直す</button><button id="close">閉じる</button></div></dialog>
 <script>
@@ -270,7 +270,7 @@ function best5(cs){const t=score(cs);for(let a=0;a<cs.length;a++)for(let b=a+1;b
 let ac,muted=false,soft=false,godOn=true;try{godOn=localStorage.getItem('tqh-god')!='0';muted=localStorage.getItem('tqh-mute')=='1';soft=localStorage.getItem('tqh-soft')=='1'}catch(e){}
 function tone(f,at=0,d=.12,type='square',v=.06,to){if(!ac||muted||ac.state!='running')return;const t=ac.currentTime+at,o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(to)o.frequency.exponentialRampToValueAtTime(to,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(out);o.start(t);o.stop(t+d)}
 const S={card(){tone(900,0,.05,'triangle',.08,300)},chip(){clack(0,.55,0,.95);clack(.055,.45,.1,1.05);clack(.1+Math.random()*.02,.3,-.1,1.12)},heart(){tone(70,0,.16,'sine',.5,40);tone(62,.2,.16,'sine',.35,38)},skill(){[523,784,1047,1568].forEach((f,i)=>tone(f,i*.05,.16,'triangle',.09))},
- gulp(){[300,260,220].forEach((f,i)=>tone(f,.3+i*.24,.14,'sine',.25,120));tone(1800,1.15,.25,'triangle',.08)},allin(){pour(16,420,.5);tone(110,0,.6,'sawtooth',.12,440);tone(660,.5,.4,'square',.07)},
+ gulp(){[300,260,220].forEach((f,i)=>tone(f,.3+i*.24,.14,'sine',.25,120));tone(1800,1.15,.25,'triangle',.08)},allin(){pour(8,260,.4);glitter(420,.32,.1,8);tone(110,0,.6,'sawtooth',.12,440);tone(660,.5,.4,'square',.07)},
  fan(){[392,523,659,784,659,784,1047].forEach((f,i)=>{const t=[0,.12,.24,.36,.54,.66,.8][i];tone(f,t,i==6?.9:.14,'sawtooth',.06);tone(f*1.26,t,i==6?.9:.14,'square',.03)})},slam(){tone(160,0,.4,'sawtooth',.2,40);tone(1200,.02,.4,'square',.05,2400)}};
 // スマホは指を離したときに初めて音が許される。止まっていたら、触れるたびに起こす
 let out=null;
@@ -280,7 +280,7 @@ for(const t of['pointerup','touchend','click','keydown'])addEventListener(t,wake
 
 /* ---- チップの音: 焼き物のチップが当たる「カチャッ」を10種類作っておき、鳴らすたびに混ぜる ---- */
 let clacks=null,chipBus=null,lastClack=0;
-function chipSet(){if(clacks)return;const R=ac.sampleRate,c=ac.createDynamicsCompressor();c.threshold.value=-9;c.ratio.value=8;c.attack.value=.001;c.release.value=.09;chipBus=ac.createGain();chipBus.gain.value=1.65;chipBus.connect(c).connect(ac.destination);
+function chipSet(){if(clacks)return;const R=ac.sampleRate,c=ac.createDynamicsCompressor();c.threshold.value=-9;c.ratio.value=8;c.attack.value=.001;c.release.value=.09;chipBus=ac.createGain();chipBus.gain.value=.8;chipBus.connect(c).connect(ac.destination);
  clacks=[...Array(10).keys()].map(k=>{const n=Math.round(R*.17),b=ac.createBuffer(1,n,R),d=b.getChannelData(0),q=x=>Math.random()*x,f0=2350+k*165+q(120);
   // 1回の「カチャッ」は、2〜3回の細かい当たりでできている
   const hits=[[0,1],[.007+q(.012),.62],[.026+q(.022),.36]].slice(0,k%3?3:2);
@@ -291,10 +291,20 @@ function chipSet(){if(clacks)return;const R=ac.sampleRate,c=ac.createDynamicsCom
   let mx=0;for(let i=0;i<n;i++){d[i]*=Math.min(1,(n-i)/(R*.02));mx=Math.max(mx,Math.abs(d[i]))}for(let i=0;i<n;i++)d[i]*=.9/mx;return b})}
 function clack(at=0,v=.5,pan=0,rate=1){if(!ac||muted||ac.state!='running')return;chipSet();const t=ac.currentTime+at,o=ac.createBufferSource(),g=ac.createGain();o.buffer=any(clacks);o.playbackRate.value=rate*(.94+Math.random()*.12);g.gain.value=v*(.75+Math.random()*.35);
  if(ac.createStereoPanner){const p=ac.createStereoPanner();p.pan.value=Math.max(-.8,Math.min(.8,pan));o.connect(g).connect(p).connect(chipBus)}else o.connect(g).connect(chipBus);o.start(t)}
+/* ---- キラキラ: 鉄琴・オルゴール・鈴・コインを重ねた11の高さの音(BGMと同じ調のラドレミソ) ---- */
+let kira=null,kiraBusy=false,kstep=0,kbus=null;
+async function kiraLoad(){if(kira||kiraBusy||!ac)return;kiraBusy=true;try{const r=await fetch('kira.mp3');if(!r.ok)throw 0;const a=await r.arrayBuffer(),b=await new Promise((ok,ng)=>ac.decodeAudioData(a,ok,ng)),d=b.getChannelData(0),R=b.sampleRate;
+  // mp3は頭に無音が付くので、1音ずつ鳴り始めを探す
+  const at=[...Array(11).keys()].map(i=>{let j=Math.round((i*1.25+.05)*R);const e=j+R*.3;while(j<e&&Math.abs(d[j])<.06)j++;return Math.max(0,j/R-.002)});
+  const c=ac.createDynamicsCompressor();c.threshold.value=-12;c.ratio.value=5;c.attack.value=.003;c.release.value=.12;kbus=ac.createGain();kbus.gain.value=.5;kbus.connect(c).connect(ac.destination);kira={b,at}}catch(e){setTimeout(()=>kiraBusy=false,15e3);return}kiraBusy=false}
+function twinkle(i,at=0,v=.3,pan=0,len=.75){if(!ac||muted||ac.state!='running')return;if(!kira){kiraLoad();clack(at,v,pan,1.2);return}i=Math.max(0,Math.min(10,Math.round(i)));const t=ac.currentTime+at,o=ac.createBufferSource(),g=ac.createGain(),q=1+.02*Math.min(5,(G?.stage||1)-1);o.buffer=kira.b;o.playbackRate.value=q;
+ g.gain.setValueAtTime(v,t);g.gain.setValueAtTime(v,t+len*.5);g.gain.linearRampToValueAtTime(0,t+len);let z=o.connect(g);if(ac.createStereoPanner){const p=ac.createStereoPanner();p.pan.value=Math.max(-.85,Math.min(.85,pan));z=g.connect(p)}z.connect(kbus);o.start(t,kira.at[i]);o.stop(t+len+.02)}
+// 下から上へ駆け上がる「キラララーン」
+function glitter(ms=520,v=.4,at=0,n=11){for(let i=0;i<n;i++)twinkle(i*10/(n-1),at+ms/1000*i/n,v*(.7+.3*i/n),(i/(n-1)-.5)*1.3,i==n-1?1.1:.6)}
 // ひと山のチップをザラッと動かす。n枚を、だんだん詰まる間隔で
 function pour(n,ms,v=.4,at=0){for(let i=0;i<n;i++){const q=i/n;clack(at+ms/1000*(1-(1-q)**1.6)+Math.random()*.012,v*(.7+.4*Math.sin(Math.PI*q)),(q-.5)*.8,.92+q*.2)}}
 // 降ってきたチップが画面の下に着いたとき
-function landed(p){const t=performance.now();if(t-lastClack<15)return;lastClack=t;clack(0,.2+p.s/52*.42,(p.x/innerWidth-.5)*1.5,1.32-p.s/52*.5)}
+function landed(p){const t=performance.now();if(t-lastClack<42)return;lastClack=t;kstep=(kstep+1)%16;const up=[0,2,4,6,3,5,7,9,4,6,8,10,7,9,10,8][kstep];twinkle(up+(Math.random()<.25?1:0),0,.2+p.s/52*.2,(p.x/innerWidth-.5)*1.6,.62)}
 
 /* ---- BGM: オリジナル曲。同じ長さの3つの録音を重ねて流す(伴奏 / 旋律 / あおり) ---- */
 const LOOP=1924364/44100,BV=.38;let bgmOn=true,bgm=null,bgmBusy=false,bgmTry=0;try{bgmOn=localStorage.getItem('tqh-bgm')!='0'}catch(e){}
@@ -305,7 +315,7 @@ async function bgmStart(){if(bgm||bgmBusy||!bgmOn||muted||!ac||ac.state!='runnin
  catch(e){bgmTry=performance.now()+15e3}bgmBusy=false}
 // 賭けの熱さ 0〜1: レイズの回数と、ポットの大きさで上がる。オールインと最後の1枚は最大
 function heat(){if(!G||G.phase=='end'||G.phase=='clear'||G.phase=='lose')return 0;if(G.slow||G.p.some(p=>!p.fold&&p.stack<=0))return 1;return Math.min(1,G.raises*.28+Math.max(0,pot()/base()-.1)*.45)}
-function bgmMood(){if(!bgm){bgmStart();return}const t=ac.currentTime,q=x=>!!document.querySelector(x),off=!bgmOn||muted,jack=q('.jack'),h=jack?1:heat();
+function bgmMood(){kiraLoad();if(!bgm){bgmStart();return}const t=ac.currentTime,q=x=>!!document.querySelector(x),off=!bgmOn||muted,jack=q('.jack'),h=jack?1:heat();
  bgm.m.gain.setTargetAtTime(off?0:BV*(jack?.4:q('#fx.on')?.4:1),t,off?.08:.25);bgm.parts[2].g.gain.setTargetAtTime(.2+.8*h,t,h>.5?.15:.7);
  for(const p of bgm.parts)p.s.playbackRate.setTargetAtTime(1+.02*Math.min(5,(G?.stage||1)-1),t,.5)}
 setInterval(bgmMood,250);
@@ -553,10 +563,10 @@ async function finale(hold=0){busy=true;const r=G.res,g=G,B=document.body.classL
  else if(r.drink.length)S.gulp();
  if(r.rise){fx.className='on drink';big.innerHTML=`<div class="slam">${glass('vampiro')}</div><em>¡VAMPIRO!</em><p class="ef">墓場から蘇った！</p><p>チップ ${fmt(r.rise)}</p>`;S.slam();S.fan();pulse($('flash'),'go');await wait(2600)}
  if(r.gain){if(r.tier){scream=true;draw();B.add('jack');fx.className='on';pulse($('flash'),'go');if(r.tier>1)pulse(document.body,'shake');try{navigator.vibrate?.([80,40,160])}catch(e){}
-   big.innerHTML=`<em class="slam">${['','¡BIEN!','¡GRANDE!','¡¡JACKPOT!!'][r.tier]}</em><strong></strong><u></u>`;S.fan();S.slam();pour([0,14,26,40][r.tier],[0,500,900,1300][r.tier],.5,.05);rain([0,90,240,420][r.tier]);rain([0,20,45,80][r.tier],1);
+   big.innerHTML=`<em class="slam">${['','¡BIEN!','¡GRANDE!','¡¡JACKPOT!!'][r.tier]}</em><strong></strong><u></u>`;S.fan();S.slam();glitter([0,500,650,800][r.tier],.45,.05);rain([0,90,240,420][r.tier]);rain([0,20,45,80][r.tier],1);
    const st=big.querySelector('strong');let v=me0(r);await count(st,0,v,[0,1300,2200,3000][r.tier]);
-   for(const [n,x] of r.mults){await wait(450);big.querySelector('u').innerHTML=`<span class="slam" style="display:block">${n} ×${x}</span>`;S.slam();S.fan();pulse(document.body,'shake');pulse($('flash'),'go');rain(260);rain(80,1);await count(st,v,v*x,Math.max(900,2200-350*r.mults.length));v*=x}
-   if(G.phase=='clear')big.querySelector('u').innerHTML=`<span class="slam" style="display:block">${nextBar()>G.stage+1?nextBar()-G.stage-1+'軒 飛び級！':'目標達成！'}</span>`;await wait(1500);B.remove('jack','shake')}else{pour(14,480,.5);await wait(520)}}
+   for(const [n,x] of r.mults){await wait(450);big.querySelector('u').innerHTML=`<span class="slam" style="display:block">${n} ×${x}</span>`;S.slam();S.fan();glitter(600,.45,.1);pulse(document.body,'shake');pulse($('flash'),'go');rain(260);rain(80,1);await count(st,v,v*x,Math.max(900,2200-350*r.mults.length));v*=x}
+   if(G.phase=='clear')big.querySelector('u').innerHTML=`<span class="slam" style="display:block">${nextBar()>G.stage+1?nextBar()-G.stage-1+'軒 飛び級！':'目標達成！'}</span>`;await wait(1500);B.remove('jack','shake')}else{glitter(420,.4);await wait(520)}}
  fx.className='';scream=false;busy=false;if(G!==g)return;r.seen=true;save();draw()}
 
 /* ---- 表示 ---- */
@@ -618,10 +628,10 @@ $('hw').innerHTML=WHO.slice(1).map((w,i)=>`<div class="who">${face(i+1,'',0)}<di
 $('hr').innerHTML=HN.map((n,i)=>`<li><b>${n}</b>　${HD[i]}</li>`).reverse().join('');
 $('soft').checked=soft;$('soft').onchange=e=>{soft=e.target.checked;put('tqh-soft',soft?1:0);draw()};
 $('godon').checked=godOn;$('godon').onchange=e=>{godOn=e.target.checked;put('tqh-god',godOn?1:0);draw()};
-const sndTest=async()=>{wake();for(let i=0;i<10&&ac?.state!='running';i++)await new Promise(r=>setTimeout(r,50));const ok=ac?.state=='running';if(ok){pour(34,1300,.6);setTimeout(()=>S.fan(),1700)}return ok};
+const sndTest=async()=>{wake();for(let i=0;i<10&&ac?.state!='running';i++)await new Promise(r=>setTimeout(r,50));const ok=ac?.state=='running';if(ok){await kiraLoad();for(let i=0;i<26;i++)twinkle([0,2,4,6,3,5,7,9,4,6,8,10,7][i%13],i*.05,.34,Math.random()*1.4-.7,.62);glitter(600,.45,1.35);setTimeout(()=>S.fan(),2500)}return ok};
 $('mute').onclick=()=>{muted=!muted;put('tqh-mute',muted?1:0);$('mute').textContent=muted?'🔇':'🔊';if(!muted)sndTest()};
 $('bgmon').checked=bgmOn;$('bgmon').onchange=e=>{bgmOn=e.target.checked;put('tqh-bgm',bgmOn?1:0);wake();bgmMood()};
-$('snd').onclick=async()=>{muted=false;put('tqh-mute',0);$('mute').textContent='🔊';const ok=await sndTest();$('sndm').textContent=ok?'チップの音のあとに、ファンファーレを鳴らしました。聞こえないときは、消音(マナー)モードを解除して、音量を上げてください。':'この画面では音を出せませんでした。ブラウザで開き直すと鳴ることがあります。'};
+$('snd').onclick=async()=>{muted=false;put('tqh-mute',0);$('mute').textContent='🔊';const ok=await sndTest();$('sndm').textContent=ok?'キラキラの音のあとに、ファンファーレを鳴らしました。聞こえないときは、消音(マナー)モードを解除して、音量を上げてください。':'この画面では音を出せませんでした。ブラウザで開き直すと鳴ることがあります。'};
 $('help').onclick=()=>{book();$('best').textContent=`最高到達 ${rec.stage}軒目、最高チップ ${fmt(rec.chips)}。この端末のブラウザに保存されます。`;$('dlg').showModal()};$('close').onclick=()=>$('dlg').close();$('reset').onclick=()=>{$('dlg').close();if(!busy)newGame()};
 function load(s){busy=false;$('fx').className='';
  if(s&&s.p&&s.stage&&s.phase&&!s.tut){G=s;G.buff??={};G.run??={peak:P().stack,old:{...rec}};if(G.res&&!G.res.mults)G.res.seen=true;ask=rz=null;seen=G.board.length;dealt=G.stage+'-'+G.hand;go()}else newGame()}
