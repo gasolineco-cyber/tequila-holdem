@@ -277,48 +277,19 @@ function wake(){try{if(!ac){ac=new(window.AudioContext||webkitAudioContext)();co
  if(ac.state!='running'){ac.resume();const b=ac.createBufferSource();b.buffer=ac.createBuffer(1,1,22050);b.connect(ac.destination);b.start()}}catch(e){}}
 for(const t of['pointerup','touchend','click','keydown'])addEventListener(t,wake,true);
 
-/* ---- BGM: オリジナル曲。16小節を先に録音しておき、2つに分けて流す(伴奏 / 旋律) ---- */
-const BPM=112,E8=30/BPM,LOOP=128*E8;let bgmOn=true,bgm=null,bgmBusy=false;try{bgmOn=localStorage.getItem('tqh-bgm')!='0'}catch(e){}
-const hz=m=>440*2**((m-69)/12);
-async function record(part){const R=22050,N=Math.round(LOOP*R),T=2*R,OC=window.OfflineAudioContext||window.webkitOfflineAudioContext,c=new OC(1,N+T,R),bus=c.createGain();bus.connect(c.destination);
- const nb=c.createBuffer(1,R,R),nd=nb.getChannelData(0);let q=9;for(let i=0;i<R;i++){q=(q*16807)%2147483647;nd[i]=q/1073741823-1}
- const env=(g,t,a,v,d)=>{g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+a);g.gain.exponentialRampToValueAtTime(.0001,t+a+d)};
- const osc=(m,t,d,type,v,a=.004,dest=bus,det=0)=>{const o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.value=hz(m);o.detune.value=det;env(g,t,a,v,d);o.connect(g).connect(dest);o.start(t);o.stop(t+a+d);return o};
- const hiss=(t,d,v,f,w=1)=>{const b=c.createBufferSource(),g=c.createGain(),l=c.createBiquadFilter();b.buffer=nb;b.loop=true;l.type='bandpass';l.frequency.value=f;l.Q.value=w;env(g,t,.003,v,d);b.connect(l).connect(g).connect(bus);b.start(t,(t*7)%.9);b.stop(t+d+.02)};
- // 小節ごとの和音 [低音, 和音]
- const Am=[45,[57,60,64]],E7=[40,[56,59,62]],Dm=[50,[57,62,65]],F=[41,[57,60,65]],bars=[Am,Am,E7,E7,E7,E7,Am,Am,Dm,Dm,Am,Am,F,E7,Am,E7];
- if(part==0){const gl=c.createBiquadFilter();gl.type='lowpass';gl.frequency.value=2400;gl.connect(bus);
-  bars.forEach(([b,ch],n)=>{const at=i=>(n*8+i)*E8;
-   [[0,b,1.6],[4,b+7,1],[6,b+12>57?b:b+12,.9]].forEach(([i,m,l])=>{osc(m,at(i),l*E8*1.5,'triangle',.3);osc(m,at(i),l*E8,'sine',.16)});
-   [2,6].forEach(i=>ch.forEach((m,k)=>{osc(m,at(i)+k*.012,.17,'sawtooth',.05,.003,gl);osc(m+12,at(i)+k*.012,.1,'triangle',.035,.003,gl)}));
-   [3,7].forEach(i=>ch.forEach((m,k)=>osc(m,at(i)+k*.008,.09,'sawtooth',.024,.003,gl)));
-   // ギロ、低い太鼓、カスタネット
-   [0,4].forEach(i=>{for(let k=0;k<5;k++)hiss(at(i)+k*.026,.022,.075,4200,2)});[2,3,6,7].forEach(i=>hiss(at(i),.035,.08,5200,2));
-   [0,4].forEach(i=>{const o=osc(45,at(i),.16,'sine',.34);o.frequency.exponentialRampToValueAtTime(52,at(i)+.1)});[5,7].forEach(i=>osc(i==7?62:57,at(i),.11,'sine',.1));
-   if(n%4==3)[4,4.5,5,5.5,6,6.5,7].forEach(i=>hiss(at(i),.02,.16,2300,7))})}
- else{bus.gain.value=1.9;const under=(m,p)=>{const ch=bars[p>>3][1].map(x=>x%12);for(m-=3;!ch.includes(m%12);)m--;return m}; // 下のハモりは和音の音から
-  const tl=c.createBiquadFilter(),tg=c.createGain();tl.type='lowpass';tl.frequency.value=2100;tl.Q.value=.8;tl.connect(tg).connect(bus);
-  const lfo=c.createOscillator(),lg=c.createGain();lfo.frequency.value=5.6;lg.gain.value=11;lfo.connect(lg);lfo.start();lfo.stop(LOOP+2);
-  const horn=(p,l,m)=>[[m,.1],[under(m,p),.07]].forEach(([x,v],k)=>{const t=p*E8,d=l*E8*.92,o=c.createOscillator(),g=c.createGain();o.type='sawtooth';o.frequency.setValueAtTime(hz(x)*.97,t);o.frequency.linearRampToValueAtTime(hz(x),t+.035);if(l>2)lg.connect(o.detune);
-   g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.03);g.gain.linearRampToValueAtTime(v*.72,t+Math.max(.05,d*.6));g.gain.linearRampToValueAtTime(0,t+d);o.connect(g).connect(tl);o.start(t);o.stop(t+d+.02)});
-  // 旋律 [8分音符の位置, 長さ, 音]
-  [[2,1,76],[3,1,81],[4,2,84],[6,1,83],[7,1,81],[8,3,81],[12,3,76],[18,1,76],[19,1,80],[20,2,83],[22,1,81],[23,1,80],[24,5,76],
-   [34,1,86],[35,1,86],[36,2,84],[38,1,83],[39,1,81],[40,3,83],[44,2,80],[46,2,83],[48,6,81],
-   [96,2,81],[98,2,84],[100,2,84],[102,2,81],[104,2,83],[106,2,80],[108,3,83],[112,6,81]].forEach(n=>horn(...n));
-  // マリンバ: 合いの手と、中間の8小節
-  const mar=(p,m,v=.13)=>{osc(m,p*E8,.42,'sine',v,.002);osc(m+24,p*E8,.07,'sine',v*.35,.002)};
-  [[56,81],[57,84],[58,88],[59,84],[60,83],[61,80],[62,76]].forEach(([p,m])=>mar(p,m));
-  [[74,77,81,77,86,81,77,81],[74,77,81,86,84,81,77,74],[76,81,84,81,88,84,81,84],[76,81,84,88,86,84,83,81]].forEach((a,n)=>a.forEach((m,i)=>mar(64+n*8+i,m,i%2?.09:.14)));
-  [[120,76],[121,80],[122,83],[123,80],[124,86],[125,83],[126,80],[127,76]].forEach(([p,m])=>mar(p,m,.11))}
- const b=await new Promise((ok,ng)=>{c.oncomplete=e=>ok(e.renderedBuffer);const p=c.startRendering();if(p&&p.catch)p.catch(ng)}),src=b.getChannelData(0),o=ac.createBuffer(1,N,R),d=o.getChannelData(0);
- for(let i=0;i<N;i++)d[i]=src[i]+(i<T?src[N+i]:0);return o} // 余韻を頭に重ねて、つなぎ目を消す
-async function bgmStart(){if(bgm||bgmBusy||!bgmOn||muted||!ac||ac.state!='running')return;bgmBusy=true;try{const bufs=[await record(0),await record(1)],m=ac.createGain();m.gain.value=0;m.connect(ac.destination);const t=ac.currentTime+.05;
-  bgm={m,parts:bufs.map(b=>{const s=ac.createBufferSource(),g=ac.createGain();s.buffer=b;s.loop=true;s.connect(g).connect(m);s.start(t);return{s,g}})}}catch(e){bgmOn=false}bgmBusy=false}
-// 場面に合わせる: 山場は旋律を引く、大勝ちと1杯は音を下げる、酒場が進むほど速く
-function bgmMood(){if(!bgm){bgmStart();return}const t=ac.currentTime,q=s=>!!document.querySelector(s),off=!bgmOn||muted,hot=q('.beat')||G?.slow||(G?.phase!='end'&&G?.phase!='clear'&&G?.p.some(p=>!p.fold&&p.stack<=0)),loud=q('.jack')||q('#fx.on');
- bgm.m.gain.setTargetAtTime(off?0:loud?BV*.3:BV,t,off||loud?.08:.6);bgm.parts[1].g.gain.setTargetAtTime(hot?0:1,t,hot?.15:.8);
- for(const p of bgm.parts)p.s.playbackRate.setTargetAtTime(1+.025*Math.min(5,(G?.stage||1)-1),t,.5)}
-const BV=.5;setInterval(bgmMood,250);
+/* ---- BGM: オリジナル曲。同じ長さの3つの録音を重ねて流す(伴奏 / 旋律 / あおり) ---- */
+const LOOP=1924364/44100,BV=.38;let bgmOn=true,bgm=null,bgmBusy=false,bgmTry=0;try{bgmOn=localStorage.getItem('tqh-bgm')!='0'}catch(e){}
+async function bgmStart(){if(bgm||bgmBusy||!bgmOn||muted||!ac||ac.state!='running'||performance.now()<bgmTry)return;bgmBusy=true;
+ try{const bufs=await Promise.all([0,1,2].map(async i=>{const r=await fetch(`bgm${i}.mp3`);if(!r.ok)throw 0;const b=await r.arrayBuffer();return new Promise((ok,ng)=>ac.decodeAudioData(b,ok,ng))})),m=ac.createGain(),c=ac.createDynamicsCompressor();
+  c.threshold.value=-10;c.ratio.value=6;m.gain.value=0;m.connect(c).connect(ac.destination);const t=ac.currentTime+.1;
+  bgm={m,parts:bufs.map((b,i)=>{const s=ac.createBufferSource(),g=ac.createGain();s.buffer=b;s.loop=true;s.loopStart=.2;s.loopEnd=.2+LOOP;g.gain.value=i==2?.2:1;s.connect(g).connect(m);s.start(t,.2);return{s,g}})}}
+ catch(e){bgmTry=performance.now()+15e3}bgmBusy=false}
+// 賭けの熱さ 0〜1: レイズの回数と、ポットの大きさで上がる。オールインと最後の1枚は最大
+function heat(){if(!G||G.phase=='end'||G.phase=='clear'||G.phase=='lose')return 0;if(G.slow||G.p.some(p=>!p.fold&&p.stack<=0))return 1;return Math.min(1,G.raises*.28+Math.max(0,pot()/base()-.1)*.45)}
+function bgmMood(){if(!bgm){bgmStart();return}const t=ac.currentTime,q=x=>!!document.querySelector(x),off=!bgmOn||muted,jack=q('.jack'),h=jack?1:heat();
+ bgm.m.gain.setTargetAtTime(off?0:BV*(jack?.7:q('#fx.on')?.4:1),t,off?.08:.25);bgm.parts[2].g.gain.setTargetAtTime(.2+.8*h,t,h>.5?.15:.7);
+ for(const p of bgm.parts)p.s.playbackRate.setTargetAtTime(1+.02*Math.min(5,(G?.stage||1)-1),t,.5)}
+setInterval(bgmMood,250);
 document.addEventListener('visibilitychange',()=>{if(ac)document.hidden?ac.suspend():ac.resume()});
 
 /* ---- 進行 ---- */
