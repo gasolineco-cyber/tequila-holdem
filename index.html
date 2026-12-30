@@ -6,7 +6,7 @@
 <meta property="og:type" content="website"><meta property="og:title" content="テキーラ・ホールデム"><meta property="og:description" content="メキシコの酒場で、クセの強いおっちゃんたちとポーカー勝負。負けたらテキーラ、飲むほど強くなる。スマホのブラウザで無料で遊べます。20歳以上向け、実際のお金は賭けません。"><meta property="og:url" content="https://gasolineco-cyber.github.io/tequila-holdem/"><meta property="og:image" content="https://gasolineco-cyber.github.io/tequila-holdem/ogp.png"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap">
-<script>(async()=>{try{const v=(await(await fetch('version.txt?'+Date.now(),{cache:'no-store'})).text()).trim(),q='?v='+encodeURIComponent(v);if(v&&v.length<20&&v!='12/30-2'&&location.search!=q)location.replace(location.pathname+q)}catch(e){}})()</script>
+<script>(async()=>{try{const v=(await(await fetch('version.txt?'+Date.now(),{cache:'no-store'})).text()).trim(),q='?v='+encodeURIComponent(v);if(v&&v.length<20&&v!='12/30-3'&&location.search!=q)location.replace(location.pathname+q)}catch(e){}})()</script>
 <style>
 :root{color-scheme:dark;--wall:#12808a;--table:#8c1836;--deep:#43091d;--ink:#2a0a16;--paper:#fff8e8;--sun:#ffd02e;--red:#d01f3c;--pop:"Dela Gothic One","Zen Kaku Gothic New",sans-serif}
 *{box-sizing:border-box;min-width:0}html,body{height:100%}
@@ -44,7 +44,7 @@ header button{background:var(--ink);font-size:13px;padding:4px 11px}
 .d{display:inline-block;background:var(--paper);color:var(--ink);border-radius:50%;width:17px;height:17px;font-size:13px;line-height:17px;font-weight:900;text-align:center}
 </style>
 <div id="app">
-<svg id="bar" viewBox="0 0 900 270" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path style="fill:var(--wall)" d="M0 0H900V270H0z"/><path d="M0 0H900V270H0z" fill="url(#lamp)"/><defs><radialGradient id="lamp" cy=".3"><stop stop-color="#ffe28a" stop-opacity=".6"/><stop offset="1" stop-color="#ffe28a" stop-opacity="0"/></radialGradient></defs><g id="shelf"></g><g id="flags"></g><path d="M0 252Q450 214 900 252V270H0z" fill="#5a2412"/><path d="M0 262Q450 224 900 262V270H0z" style="fill:var(--table)"/></svg>
+<svg id="bar" viewBox="0 0 900 270" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path style="fill:var(--wall)" d="M0 0H900V270H0z"/><path d="M0 0H900V270H0z" fill="url(#lamp)"/><defs><radialGradient id="lamp" cy=".3"><stop stop-color="#ffe28a" stop-opacity=".6"/><stop offset="1" stop-color="#ffe28a" stop-opacity="0"/></radialGradient></defs><g id="shelf"></g><g id="flags"></g></svg>
 <div id="rays"></div>
 <header><div id="goal"><i></i><h1 id="ttl"></h1><span></span></div><button id="mute" aria-label="音の切り替え"></button><button id="help" aria-label="遊び方">？</button></header>
 <section id="foes" aria-label="対戦相手"></section>
@@ -134,6 +134,19 @@ header{padding:8px 12px 4px}header button{width:42px;min-height:42px;padding:0;f
 .shop{display:grid;gap:5px}.shop button{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:10px;align-items:center;text-align:left;background:#6d1f3b;min-height:46px;padding:3px 12px}.shop svg{width:22px;height:32px}.shop small{display:block;font-size:13px;font-weight:500;opacity:.85}.shop b{font:400 16px/1 var(--pop)}
 @media(max-height:720px){.foe .f{height:92px}.mini{top:58px}#ms b{font-size:22px}.shop button{min-height:42px}}
 @media(max-height:610px){header{padding-top:5px}#goal{height:36px}header button{min-height:36px;width:38px}#bar{height:190px}.foe .f{height:74px}.mini{top:44px}.mini .c,.five .mini .c{width:28px}.name{margin-top:7px}.foe .stack{font-size:14px;line-height:1.1}#talk{font-size:14px;min-height:28px;padding:3px 12px;line-height:1.3}#mid{gap:3px;padding-block:0 9px}#pot{font-size:19px}#board{grid-template-columns:repeat(5,44px)}#mc .c{width:48px}#ms{gap:1px}#ms b{font-size:19px}#dz{min-height:24px}#ms .shots svg{width:14px;height:18px}#me{padding:6px 12px 8px}#in{row-gap:5px}.acts button{min-height:50px;font-size:16px}#rack button{min-height:48px}#rack svg{height:36px}#god{min-height:38px}#god svg{width:36px;height:36px}#god{grid-template-columns:36px minmax(0,1fr) auto;font-size:13px}.amts button{min-height:44px}#amt{height:30px}.shop{gap:4px}.shop button{min-height:38px;padding-block:1px}.shop small{line-height:1.15}.shop svg{height:28px}.r>button{min-height:42px}.want span{font-size:18px}}
+/* 机ごしに座っているように: 机のふちを顔の絵の手前に重ね、名前とチップは机の上に置く */
+:root{--f:clamp(96px,16vh,150px)}#bar{height:calc(58px + var(--f) + 26px)}
+#foes{isolation:isolate}.foe .f{height:var(--f)}
+#foes::before,#foes::after{content:"";position:absolute;left:50%;width:124vw;margin-left:-62vw;border-radius:50% 50% 0 0/16px 16px 0 0;pointer-events:none}
+#foes::before{z-index:1;top:calc(var(--f) - 13px);height:60px;background:url(wood.jpg) 50% 0/512px 48px #5a2412;box-shadow:0 -2px 0 #2a0a16,0 -7px 12px #0006,inset 0 3px 2px #ffd9a066,inset 0 8px 5px -3px #ffe9c833}
+#foes::after{z-index:1;top:calc(var(--f) + 3px);height:120vh;background:radial-gradient(ellipse 46% 34vh at 50% 25vh,#fff2c833,#0000 100%) no-repeat,radial-gradient(ellipse 62% 60vh at 50% 25vh,#0000 45%,#0007 100%) no-repeat,url(felt.jpg) 50% 0/192px,var(--table);background-blend-mode:normal,normal,overlay,normal;box-shadow:0 -2px 0 #d9a441,inset 0 12px 14px -8px #000b}
+#me{position:relative;z-index:2}#me::before{content:"";position:absolute;left:0;right:0;top:-9px;height:10px;background:url(wood.jpg) 30% 60%/512px 48px #5a2412;box-shadow:0 -2px 0 #d9a441,0 -8px 10px #0005,inset 0 2px 1px #ffd9a066,inset 0 -3px 3px #0007}
+#board .c{box-shadow:0 2px 0 #0004,0 4px 7px #0007}.slot{background:#0003;border-color:#0000;box-shadow:inset 0 2px 5px #0008,0 1px 0 #ffffff1c}.slot.want{box-shadow:none}
+.foe .mini .c{box-shadow:0 3px 6px #0008}#talk{box-shadow:0 3px 7px #0006}
+.foe .name,.foe .stack,.foe .tag{position:relative;z-index:2;text-shadow:none}.foe .name{margin-top:9px}.foe .mini{z-index:3;top:calc(var(--f) - 40px)}.foe .yelp{z-index:4}
+.four .foe .name .shots,.five .foe .name .shots{flex-direction:row;gap:0;padding:0;top:auto;bottom:calc(100% - 3px);right:auto;left:calc(50% + 4px)}.four .foe .shots svg,.five .foe .shots svg{width:12px;height:16px}
+#mid{z-index:2}
+@media(max-height:720px){:root{--f:92px}}@media(max-height:610px){:root{--f:76px}.foe .name{margin-top:7px}.foe .mini{top:calc(var(--f) - 31px)}#bar{height:calc(48px + var(--f) + 26px)}}
 </style>
 <main id="mid"><div id="talk" aria-live="polite"></div><div id="pot"></div><div id="board"></div><div id="hit" aria-live="assertive"></div></main>
 <section id="me" aria-label="あなたの手元"><div id="in"><div id="mc"></div><div id="ms"></div><div id="rack"></div><div id="bufs" class="off" aria-label="効いているカクテル"></div><div id="god" aria-live="polite"></div><div id="ctl"></div></div></section>
@@ -159,7 +172,7 @@ header{padding:8px 12px 4px}header button{width:42px;min-height:42px;padding:0;f
 <h2>役(強い順)</h2><ol id="hr"></ol>
 <h2>テキーラの神様</h2><p>あなたの番になると、手の強さと賭け金を見て助言します。おすすめの行動は黄色のボタンになります。神様に見えるのは、あなたに見えている札だけです。相手の癖は読まないので、最後はあなたが決めてください。</p>
 <h2>脳汁札</h2><p>あと1枚で大きな役になるとき、次の空き枠に来てほしい札が光ります。全員の手札が開いた勝負では、逆転に必要な札が出ます。</p>
-<h2>設定</h2><label><input type="checkbox" id="godon">神様の助言を出す</label><label><input type="checkbox" id="bgmon">BGMを流す</label><label><input type="checkbox" id="soft">光と揺れを弱める</label><button id="snd" class="br wide">音を試す</button><p id="sndm" aria-live="polite"></p><p id="ver">版：12/30-2</p>
+<h2>設定</h2><label><input type="checkbox" id="godon">神様の助言を出す</label><label><input type="checkbox" id="bgmon">BGMを流す</label><label><input type="checkbox" id="soft">光と揺れを弱める</label><button id="snd" class="br wide">音を試す</button><p id="sndm" aria-live="polite"></p><p id="ver">版：12/30-3</p>
 <p style="margin-top:14px">20歳以上向けのゲームです。実際のお金は賭けません。お酒は20歳になってから。</p>
 <div class="bt"><button id="reset" class="bf">1軒目からやり直す</button><button id="close">閉じる</button></div></dialog>
 <script>
