@@ -6,7 +6,7 @@
 <meta property="og:type" content="website"><meta property="og:title" content="テキーラ・ホールデム"><meta property="og:description" content="メキシコの酒場で、クセの強いおっちゃんたちとポーカー勝負。負けたらテキーラ、飲むほど強くなる。スマホのブラウザで無料で遊べます。20歳以上向け、実際のお金は賭けません。"><meta property="og:url" content="https://gasolineco-cyber.github.io/tequila-holdem/"><meta property="og:image" content="https://gasolineco-cyber.github.io/tequila-holdem/ogp.png"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap">
-<script>(async()=>{try{const v=(await(await fetch('version.txt?'+Date.now(),{cache:'no-store'})).text()).trim(),q='?v='+encodeURIComponent(v);if(v&&v.length<20&&v!='12/30-4'&&location.search!=q)location.replace(location.pathname+q)}catch(e){}})()</script>
+<script>(async()=>{try{const v=(await(await fetch('version.txt?'+Date.now(),{cache:'no-store'})).text()).trim(),q='?v='+encodeURIComponent(v);if(v&&v.length<20&&v!='12/30-5'&&location.search!=q)location.replace(location.pathname+q)}catch(e){}})()</script>
 <style>
 :root{color-scheme:dark;--wall:#12808a;--table:#8c1836;--deep:#43091d;--ink:#2a0a16;--paper:#fff8e8;--sun:#ffd02e;--red:#d01f3c;--pop:"Dela Gothic One","Zen Kaku Gothic New",sans-serif}
 *{box-sizing:border-box;min-width:0}html,body{height:100%}
@@ -147,6 +147,8 @@ header{padding:8px 12px 4px}header button{width:42px;min-height:42px;padding:0;f
 .four .foe .name .shots,.five .foe .name .shots{flex-direction:row;gap:0;padding:0;top:auto;bottom:calc(100% - 3px);right:auto;left:calc(50% + 4px)}.four .foe .shots svg,.five .foe .shots svg{width:12px;height:16px}
 #mid{z-index:2}
 @media(max-height:720px){:root{--f:92px}}@media(max-height:610px){:root{--f:76px}.foe .name{margin-top:7px}.foe .mini{top:calc(var(--f) - 31px)}#bar{height:calc(48px + var(--f) + 26px)}}
+.all{width:100%;min-height:48px!important;padding-block:3px!important;line-height:1.25}.ak p{line-height:1.35}@media(max-height:720px){.ak svg{height:44px;width:auto}}@media(max-height:610px){.ak p{line-height:1.2;font-size:15px}.ak svg{height:38px}.all{min-height:44px!important;line-height:1.15}.ak~.r button{min-height:42px}}.all small{display:block;font-size:13px;font-weight:700}
+#big .fl{display:grid;gap:4px;width:min(86vw,360px);margin:12px auto 4px;min-height:min(42vh,270px);align-content:start}.fl div{display:grid;grid-template-columns:64px 1fr;align-items:center;gap:12px;text-align:left}.fl i{display:block;text-align:center}#big .fl svg{height:min(13vh,84px)}.fl span{font:700 17px/1.35 "Zen Kaku Gothic New",sans-serif;color:var(--sun);-webkit-text-stroke:0}.fl b{display:block;font-size:19px;color:var(--paper)}
 </style>
 <main id="mid"><div id="talk" aria-live="polite"></div><div id="pot"></div><div id="board"></div><div id="hit" aria-live="assertive"></div></main>
 <section id="me" aria-label="あなたの手元"><div id="in"><div id="mc"></div><div id="ms"></div><div id="rack"></div><div id="bufs" class="off" aria-label="効いているカクテル"></div><div id="god" aria-live="polite"></div><div id="ctl"></div></div></section>
@@ -166,13 +168,13 @@ header{padding:8px 12px 4px}header button{width:42px;min-height:42px;padding:0;f
 <h2>遊び方</h2><p>手札2枚と場の5枚から、いちばん強い5枚を作るテキサスホールデムです。チップが目標を超えたら次の酒場へ。大きく超えたら、酒場を飛び級します。空になったら1軒目からやり直しですが、自己ベストは残ります。空になったおっちゃんは、ツケで戻ってきます。</p>
 <h2>自己ベスト</h2><p id="best"></p><button id="cp2" class="br wide">記録をコピー</button>
 <h2>負けたらショット</h2><p>最後まで勝負して負けると1杯飲みます。1杯でカクテルが強くなり、2杯で効果が4勝負に延び、3杯で覚醒。次の勝ちが2倍になって、酔いがさめます。降りたときは飲めません。</p>
-<h2 id="hn">カクテル</h2><p>勝負の合間に注文し、手札の右のグラスを押して、好きなときに飲みます。効いている効果は手札の下に並び(丸の数字は残りの勝負数)、いまの手で倍率が付くときは黄色くなります。効果は3勝負続き、倍率はすべて掛け算で重なります。札を呼ぶカクテルは、効くと場の札がピンクに縁取られます。1軒目から始めるたびに、最初の1杯はチュイがおごってくれます。</p><ul id="hc"></ul>
+<h2 id="hn">カクテル</h2><p>勝負の合間に注文し、手札の右のグラスを押して、好きなときに飲みます。効いている効果は手札の下に並び(丸の数字は残りの勝負数)、いまの手で倍率が付くときは黄色くなります。効果は3勝負続き、倍率はすべて掛け算で重なります。2杯以上あれば、まとめて飲めます。3杯そろえて「飲みくらべ」にすると、効果が1勝負長く続きます。札を呼ぶカクテルは、効くと場の札がピンクに縁取られます。1軒目から始めるたびに、最初の1杯はチュイがおごってくれます。</p><ul id="hc"></ul>
 <h2>相手の癖</h2><p>癖はだいたい当たります。酔った相手なら、ほぼ確実です。</p><div id="hw"></div>
 <h2>はじめての人へ</h2><p>チュイが1勝負だけ、手取り足取り教えます。いまの勝負は残ります。</p><button id="lesson" class="br wide">30秒の練習をする</button>
 <h2>役(強い順)</h2><ol id="hr"></ol>
 <h2>テキーラの神様</h2><p>あなたの番になると、手の強さと賭け金を見て助言します。おすすめの行動は黄色のボタンになります。神様に見えるのは、あなたに見えている札だけです。相手の癖は読まないので、最後はあなたが決めてください。</p>
 <h2>脳汁札</h2><p>あと1枚で大きな役になるとき、次の空き枠に来てほしい札が光ります。全員の手札が開いた勝負では、逆転に必要な札が出ます。</p>
-<h2>設定</h2><label><input type="checkbox" id="godon">神様の助言を出す</label><label><input type="checkbox" id="bgmon">BGMを流す</label><label><input type="checkbox" id="soft">光と揺れを弱める</label><button id="snd" class="br wide">音を試す</button><p id="sndm" aria-live="polite"></p><p id="ver">版：12/30-4</p>
+<h2>設定</h2><label><input type="checkbox" id="godon">神様の助言を出す</label><label><input type="checkbox" id="bgmon">BGMを流す</label><label><input type="checkbox" id="soft">光と揺れを弱める</label><button id="snd" class="br wide">音を試す</button><p id="sndm" aria-live="polite"></p><p id="ver">版：12/30-5</p>
 <p style="margin-top:14px">20歳以上向けのゲームです。実際のお金は賭けません。お酒は20歳になってから。</p>
 <div class="bt"><button id="reset" class="bf">1軒目からやり直す</button><button id="close">閉じる</button></div></dialog>
 <script>
@@ -531,9 +533,17 @@ const enh=()=>P().drunk>0,xm=k=>G.buff[k]?DR[k].x+G.buff[k].lv-1:1,dur=()=>LAST+
 function lit(k){const m=P(),a=[...m.cards,...G.board];if(k=='diablo')return !m.stack&&G.phase!='lose';if(k=='oaxaca'||k=='sunset')return !m.fold;if(m.fold||a.length<5)return false;const f=best5(a),v=cat(score(a)),su=u=>f.filter(c=>(c&3)==u).length>1;return {paloma:()=>su(1),charro:()=>su(0),silk:()=>f.some(c=>c>>2==10),tommy:()=>v<3,bandera:()=>v==3,tequini:()=>v>3}[k]?.()||false}
 const tag=k=>TG[k].replace('N',xm(k)+(k=='oaxaca'?G.buff[k].w||0:0));
 const usable=k=>!G.buff[k];
-function drink(i){const k=G.items[i],mid=G.phase=='bet',late=mid&&(k=='sunrise'||G.board.length>4&&['margarita','batanga','rosita','acapulco'].includes(k));
- ask=null;G.items.splice(i,1);if(!rec.menu.includes(k)){rec.menu.push(k);put('tqh-best',JSON.stringify(rec))}const D=dur();G.buff[k]={left:D+(late||!mid?1:0),dur:D,lv:enh()?2:1};if(k=='mocking'&&mid)parrot();
+// まとめて飲めるもの(同じ酒は1杯、効いている酒は除く)
+const flight=()=>[...new Set(G.items)].filter(usable);
+function drinkAll(){const ks=flight(),b=ks.length>2?1:0;if(ks.length<2)return;ask=null;const L=ks.map(k=>take(G.items.indexOf(k),b));
+ talk(null,b?'飲みくらべ！ 3杯まとめて飲んだ':`${ks.length}杯まとめて飲んだ！`,1);save();draw();if(auto)toast(L,b)}
+async function toast(L,b){const fx=$('fx');fx.className='on drink';$('big').innerHTML=`<em>${b?'¡TRES!':'¡DOS!'}</em><div class="fl"></div>`;const box=$('big').querySelector('.fl');
+ for(const[k,D,late]of L){box.insertAdjacentHTML('beforeend',`<div><i class="slam">${glass(k)}</i><span><b>${DR[k].n}</b>${tag(k)}${late?'(次の勝負から)':''}</span></div>`);S.slam();S.gulp();try{navigator.vibrate?.(40)}catch(e){}await wait(620)}
+ box.insertAdjacentHTML('afterend',`<p class="ez">${b?`飲みくらべのごほうび！<br>1勝負長く、${L[0][1]}勝負続く`:`${L[0][1]}勝負続く`}</p>`);S.skill();glitter(600,.45);pulse($('flash'),'go');await wait(1900);if(!busy)fx.className=''}
+function drink(i){const [k,D,late]=take(i,0);
  talk(null,`${DR[k].n}を飲んだ！ ${tag(k)}`,1);save();draw();if(auto)cheers(k,D,late)}
+function take(i,bonus){const k=G.items[i],mid=G.phase=='bet',late=mid&&(k=='sunrise'||G.board.length>4&&['margarita','batanga','rosita','acapulco'].includes(k));
+ ask=null;G.items.splice(i,1);if(!rec.menu.includes(k)){rec.menu.push(k);put('tqh-best',JSON.stringify(rec))}const D=dur()+bonus;G.buff[k]={left:D+(late||!mid?1:0),dur:D,lv:enh()?2:1};if(k=='mocking'&&mid)parrot();return[k,D,late]}
 // 飲んだ瞬間に、何が何勝負のあいだ起きるかを大きく見せる
 async function cheers(k,D,late){const b=G.buff[k];$('fx').className='on drink';$('big').innerHTML=`<div class="slam">${glass(k)}</div><em>${DR[k].n}</em><p class="ef">${DR[k].d}</p>${b.lv>1?`<p class="ez">酔って強化！ ${DR[k].e}</p>`:''}<p>${late?'次の勝負から':mid0()?'この勝負から':'次の勝負から'}${D}勝負続く</p>`;S.skill();S.gulp();await wait(2400);if(!busy)$('fx').className=''}
 const mid0=()=>G.phase=='bet';
@@ -614,9 +624,9 @@ function ctl(m,end){const C=$('ctl');
  if(G.phase=='clear'){const to=nextBar(),jump=to-G.stage-1;C.innerHTML=`<p class="q">${jump?`稼ぎすぎて${jump}軒飛び級！`:'目標達成！'} 次は${to}軒目「${BARS[Math.min(BARS.length,to)-1][0]}」${roster(to)>roster(G.stage)?(roster(to)>4?'。屋台の女将が待っている':'。新しいおっちゃんが待っている'):''}</p><button class="br" id="go">次の酒場へ</button>`;$('go').onclick=()=>stageUp(to,m.stack,m.drunk,G.items,G.buff,G.stage);return}
  if(ask=='dz'&&(end||G.turn==0)){C.innerHTML=`<p class="q">最後まで勝負して負けると1杯飲む</p>${ladder(m.drunk)}<button class="bf" id="no">もどる</button>`;$('no').onclick=()=>{ask=null;draw()};return}
  if(ask!=null&&(end||G.turn==0)){const D=ask=='on'?null:DR[G.items[ask]];
-  C.innerHTML=D?`<div class="ak">${glass(G.items[ask])}<p><b>${D.n}</b><br>${D.d}${enh()?`<br><em>酔っているので：${D.e}</em>`:`<br><small>酔って飲むと：${D.e}</small>`}</p></div><div class="r"><button class="bf" id="no">あとで飲む</button><button class="br" id="ye" ${usable(G.items[ask])?'':'disabled'}>${usable(G.items[ask])?`いま飲む(${dur()}勝負)`:'まだ効いている'}</button></div>`
+  C.innerHTML=D?`<div class="ak">${glass(G.items[ask])}<p><b>${D.n}</b><br>${D.d}${enh()?`<br><em>酔っているので：${D.e}</em>`:`<br><small>酔って飲むと：${D.e}</small>`}</p></div><div class="r"><button class="bf" id="no">あとで飲む</button><button class="${flight().length>1?'bf':'br'}" id="ye" ${usable(G.items[ask])?'':'disabled'}>${usable(G.items[ask])?`いま飲む(${dur()}勝負)`:'まだ効いている'}</button></div>${flight().length>1?`<button class="br all" id="ya">${flight().length>2?`3杯まとめて飲みくらべ<small>ごほうびで1勝負長持ち(${dur()+1}勝負)</small>`:`2杯まとめて飲む<small>${dur()}勝負</small>`}</button>`:''}`
    :`<div class="ls">${Object.entries(G.buff).map(([k,v])=>`<div>${glass(k)}<span><b>${DR[k].n}</b> あと${Math.min(v.dur||LAST,v.left-(end?1:0))}勝負<br>${DR[k].d}${v.lv>1?`(${DR[k].e})`:''}</span></div>`).join('')}</div><button class="bf" id="no">もどる</button>`;
-  $('no').onclick=()=>{ask=null;draw()};if(D)$('ye').onclick=()=>drink(ask);return}
+  $('no').onclick=()=>{ask=null;draw()};if(D){$('ye').onclick=()=>drink(ask);if($('ya'))$('ya').onclick=drinkAll}return}
  if(end){const B=bb();C.innerHTML=`<p class="q sq">${G.items.length?'もう1杯注文する？':'カクテルを注文する？'} 棚 ${G.items.length}/3</p><div class="shop">${G.shop.map((k,i)=>`<button data-k="${k}" ${G.items.length<3&&m.stack>DR[k].p*B+B*2?'':'disabled'}>${glass(k)}<span>${DR[k].n}<small>${DR[k].d.split('。')[0]}</small></span><b>${short(DR[k].p*B)}</b></button>`).join('')}</div><div class="r"><button class="bf" id="re" ${m.stack>B*4?'':'disabled'}>ほかの酒を見る<br><small>${fmt(B)}</small></button><button class="br" id="go">次の勝負へ</button></div>`;$('re').onclick=()=>{m.stack-=B;G.shop=menu();S.card();save();draw()};
   C.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{const k=b.dataset.k;m.stack-=DR[k].p*B;G.items.push(k);G.shop=G.shop.filter(x=>x!=k);pour(5,170,.45);save();draw()});$('go').onclick=newHand;return}
  if(G.turn!=0){C.innerHTML='';return}
